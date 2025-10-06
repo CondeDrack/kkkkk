@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para minha amiga</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      font-family: sans-serif;
+      background-color: #a0e7f0; /* cor de fundo atrás da foto */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Foto menor centralizada */
+    .foto {
+      width: 400px; /* ajuste o tamanho como quiser */
+      height: auto;
+      position: relative;
+      z-index: 1;
+      border-radius: 15px; /* opcional, bordas arredondadas */
+      box-shadow: 0 0 20px rgba(0,0,0,0.3); /* sombra leve */
+    }
+
+    .whale {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      animation: float linear infinite;
+      z-index: 2; /* para ficar acima da foto */
+    }
+
+    /* animação de subida */
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0); }
+      100% { transform: translateY(-10vh) translateX(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Foto centralizada -->
+  <img src="foto1.jpg" alt="Amiga" class="foto">
+
+  <script>
+    const numWhales = 30; // quantidade de baleias
+    for (let i = 0; i < numWhales; i++) {
+      const whale = document.createElement('div');
+      whale.className = 'whale';
+      whale.textContent = '🐋';
+
+      // posições e tamanhos aleatórios
+      whale.style.left = Math.random() * 100 + 'vw';
+      whale.style.fontSize = (20 + Math.random() * 50) + 'px';
+      whale.style.animationDuration = (5 + Math.random() * 10) + 's';
+      whale.style.animationDelay = Math.random() * 5 + 's';
+
+      document.body.appendChild(whale);
+    }
+  </script>
+</body>
+</html>
